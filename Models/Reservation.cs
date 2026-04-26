@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace APBD_PJATK_Cw3_s29792.Models;
 
@@ -20,5 +21,6 @@ public class Reservation
   public DateOnly Date { get; set; }
   public TimeOnly StartTime { get; set; }
   public TimeOnly EndTime { get; set; }
+  [JsonConverter(typeof(JsonStringEnumConverter))]
   public ReservationStatus Status { get; set; }
 }

@@ -1,6 +1,143 @@
 @APBD_PJATK_Cw3_s29792_HostAddress = http://localhost:5055
 
+###   Pobranie wszystkich sal przez GET /api/rooms.
 GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms/
 Accept: application/json
+
+###   Pobranie jednej sali po identyfikatorze.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms/1
+Accept: application/json
+### Error: Pobranie jednej sali po identyfikatorze.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms/10
+Accept: application/json
+
+###    Pobranie sal po kodzie budynku przekazanym w trasie.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms/building/C
+Accept: application/json
+### Empty: Pobranie sal po kodzie budynku przekazanym w trasie.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms/building/LOL
+Accept: application/json
+
+###    Filtrowanie sal przez query string.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms?minCapacity=20&hasProjector=true
+Accept: application/json
+###    2: Filtrowanie sal przez query string.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms?hasProjector=false&activeOnly=true
+Accept: application/json
+###    Empty: Filtrowanie sal przez query string.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/rooms?minCapacity=50&hasProjector=false&activeOnly=true
+Accept: application/json
+
+###    Dodanie nowej sali przez POST.
+POST {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Rooms
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Lab 204",
+  "buildingCode": "B",
+  "floor": 2,
+  "capacity": 24,
+  "hasProjector": true,
+  "isActive": true
+}
+###    Error: Dodanie nowej sali przez POST. (wrong capacity)
+POST {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Rooms
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Lab 204",
+  "buildingCode": "B",
+  "floor": 2,
+  "capacity": 0,
+  "hasProjector": true,
+  "isActive": true
+}
+
+###    Aktualizacja istniejącej sali przez PUT.
+PUT {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Rooms/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "buildingCode": "C",
+  "floor": 1,
+  "capacity": 1,
+  "hasProjector": true,
+  "isActive": true
+}
+###    Error: Aktualizacja istniejącej sali przez PUT.
+PUT {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Rooms/10
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "buildingCode": "C",
+  "floor": 1,
+  "capacity": 1,
+  "hasProjector": true,
+  "isActive": true
+}
+
+###    Dodanie rezerwacji poprawnej biznesowo.
+POST {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "RoomId": 1,
+  "Date": "2026-06-06",
+  "StartTime": "07:00:00",
+  "EndTime": "15:00:00",
+  "Status": "Planned",
+  "OrganizerName": "Grzegorz Grzegorzewski",
+  "Topic": "Jak nie pracować za dużo"
+}
+###    Error:Dodanie rezerwacji poprawnej biznesowo.
+POST {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "RoomId": 5,
+  "Date": "2026-06-06",
+  "StartTime": "07:00:00",
+  "EndTime": "15:00:00",
+  "Status": "Planned",
+  "OrganizerName": "Grzegorz Grzegorzewski",
+  "Topic": "Jak wybierać błędne opcje"
+}
+
+###    Próba dodania rezerwacji kolidującej czasowo i sprawdzenie 409 Conflict.
+POST {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "RoomId": 1,
+  "Date": "2026-05-05",
+  "StartTime": "07:00:00",
+  "EndTime": "15:00:00",
+  "Status": "Planned",
+  "OrganizerName": "Grzegorz Grzegorzewski",
+  "Topic": "Jak popełniać błędy"
+}
+
+###    Usunięcie rezerwacji przez DELETE.
+DELETE {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations/4
+Accept: application/json
+###    Error: Usunięcie rezerwacji przez DELETE.
+DELETE {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations/105
+Accept: application/json
+
+###    Sprawdzenie odpowiedzi 404 Not Found dla nieistniejącego zasobu.
+GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations/404
+Accept: application/json
+
+# Ważne. W Postmanie warto sprawdzić nie tylko poprawne przypadki, ale też błędne dane wejściowe.
+# Dzięki temu zobaczysz, czy model binding, walidacja i statusy HTTP działają zgodnie z założeniami.
 
 ###
