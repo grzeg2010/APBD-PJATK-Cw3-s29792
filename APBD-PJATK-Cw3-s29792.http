@@ -137,6 +137,28 @@ Accept: application/json
 GET {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations/404
 Accept: application/json
 
+### Error: Usunięcie pokoju, który ma przyszłą rezerwację part 1
+POST {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Reservations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "RoomId": 1,
+  "Date": "9999-05-05",
+  "StartTime": "07:00:00",
+  "EndTime": "15:00:00",
+  "Status": "Planned",
+  "OrganizerName": "Grzegorz Grzegorzewski",
+  "Topic": "Jak żyć długo"
+}
+### Error: Usunięcie pokoju, który ma przyszłą rezerwację part 2
+DELETE {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Rooms/1
+Accept: application/json
+### Usunięcie pokoju, który ma przyszłą rezerwację
+DELETE {{APBD_PJATK_Cw3_s29792_HostAddress}}/api/Rooms/5
+Accept: application/json
+
+
 # Ważne. W Postmanie warto sprawdzić nie tylko poprawne przypadki, ale też błędne dane wejściowe.
 # Dzięki temu zobaczysz, czy model binding, walidacja i statusy HTTP działają zgodnie z założeniami.
 

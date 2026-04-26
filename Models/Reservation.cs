@@ -14,13 +14,11 @@ public class Reservation
 {
   public int Id { get; set; }
   public int RoomId { get; set; }
-  [Required]
-  public string OrganizerName { get; set; }
-  [Required]
-  public string Topic { get; set; }
-  public DateOnly Date { get; set; }
-  public TimeOnly StartTime { get; set; }
-  public TimeOnly EndTime { get; set; }
+  [Required] public string OrganizerName { get; set; } = string.Empty;
+  [Required] public string Topic { get; set; } = string.Empty;
+  [Required] public DateOnly Date { get; set; }
+  [Required] public TimeOnly StartTime { get; set; }
+  [Required] public TimeOnly EndTime { get; set; }
   [JsonConverter(typeof(JsonStringEnumConverter))]
   public ReservationStatus Status { get; set; }
 }

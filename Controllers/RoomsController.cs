@@ -73,14 +73,15 @@ public class RoomsController : ControllerBase
     public IActionResult Delete([FromRoute] int id)
     {
         var room = Database.Rooms.FirstOrDefault(r => r.Id == id);
+        if (room is null) return NotFound($"Error 404: Room with id {id} not found.");
 
-        if (room is not null)
-        {
-            Database.Rooms.Remove(room);
-            return NoContent();
-        }
-
-        return NotFound($"Error 404: Room with id {id} not found.");
+        var hasFutureReservations = Database.Reservations.Any(r => r.RoomId == id &&
+                                                                   r.Date >= DateOnly.FromDateTime(DateTime.Today));
+        if (hasFutureReservations) return Conflict($"Error 409: Room with id {id} has future reservations.");
+        
+        Database.Rooms.Remove(room);
+        return NoContent();
+        
     }
 }
 

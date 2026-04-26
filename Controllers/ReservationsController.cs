@@ -37,10 +37,13 @@ public class ReservationsController : ControllerBase
         Reservation reservation,
         int? updatedId = null)
     {
+        if (reservation.EndTime <= reservation.StartTime)             
+            return BadRequest("Error 400: End time must be later than start time.");
+        
         var room = Database.Rooms.FirstOrDefault(room => room.Id == reservation.RoomId);
         if (room is null) return NotFound($"Error 404: Room with id {reservation.RoomId} not found.");
         if (!room.IsActive) return BadRequest($"Error 400: Room with id {reservation.RoomId} is inactive.");
-
+        
         var conflict = Database.Reservations.Any(r =>
             r.Id != (updatedId ?? -1) &&
             r.RoomId == reservation.RoomId &&
@@ -48,9 +51,6 @@ public class ReservationsController : ControllerBase
             r.StartTime < reservation.EndTime &&
             r.EndTime > reservation.StartTime);
         if (conflict) return Conflict($"Error 409: Room with id {reservation.RoomId} is already reserved during that time.");
-
-        if (reservation.EndTime <= reservation.StartTime)             
-            return BadRequest("Error 400: End time must be later than start time.");
         
         return null;
     }
