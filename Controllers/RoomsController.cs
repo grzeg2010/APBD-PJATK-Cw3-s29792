@@ -28,14 +28,8 @@ public class RoomsController : ControllerBase
     public IActionResult GetById([FromRoute] int id)
     {
         var result = Database.Rooms.FirstOrDefault(r => r.Id == id);
-        if (result is not null)
-        {
-            return Ok(result);
-        }
-        else
-        {
-            return NotFound();
-        }
+        if (result is not null) return Ok(result);
+        return NotFound($"Error 404: Room with id {id} not found.");
     }
 
     [HttpGet("building/{buildingCode}")]
@@ -72,10 +66,7 @@ public class RoomsController : ControllerBase
             room.Floor = newRoom.Floor;
             return Ok(room);
         }
-        else
-        {
-            return NotFound();
-        }
+        return NotFound($"Error 404: Room with id {id} not found.");
     }
 
     [HttpDelete("{id:int}")]
@@ -88,10 +79,8 @@ public class RoomsController : ControllerBase
             Database.Rooms.Remove(room);
             return NoContent();
         }
-        else
-        {
-            return NotFound($"Room with id: {id}");
-        }
+
+        return NotFound($"Error 404: Room with id {id} not found.");
     }
 }
 
